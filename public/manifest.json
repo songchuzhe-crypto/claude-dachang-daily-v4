@@ -1,0 +1,11 @@
+{
+  "reports": [],
+  "updated_at": "",
+  "info": {
+    "name": "大厂日报",
+    "description": "中国互联网大厂资讯 · 小红书风格内容自动生成",
+    "data_source": "NewsBot (https://newsbot.justinyan.app)",
+    "hot_signals": ["微博热搜", "X/Twitter"],
+    "version": "v4.0"
+  }
+}

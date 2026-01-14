@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大厂日报 - 中国互联网大厂资讯</title>
+    <meta name="description" content="每日中国互联网大厂资讯，小红书风格内容自动生成">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --bg-dark: #0a0a0f;
+            --bg-card: #12121a;
+            --bg-hover: #1a1a25;
+            --text: #e8e8e8;
+            --text-muted: #8888a0;
+            --border: rgba(102, 126, 234, 0.2);
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(180deg, rgba(102, 126, 234, 0.1) 0%, transparent 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .hero .features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+        }
+
+        .feature-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Latest Report Card */
+        .latest-section {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .latest-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            text-decoration: none;
+            color: var(--text);
+            display: block;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .latest-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .latest-card:hover {
+            background: var(--bg-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+        }
+
+        .latest-date {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .latest-title {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .latest-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-icon {
+            font-size: 1.2rem;
+        }
+
+        .stat-value {
+            font-weight: 600;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Reports List */
+        .reports-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        .reports-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .report-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            text-decoration: none;
+            color: var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .report-item:hover {
+            background: var(--bg-hover);
+            border-color: var(--primary);
+        }
+
+        .report-date {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .report-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-muted);
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .features {
+                gap: 20px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .report-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🏢</span>
+                <span class="logo-text">大厂日报</span>
+            </a>
+            <nav class="nav-links">
+                <a href="reports/">历史报告</a>
+                <a href="https://newsbot.justinyan.app" target="_blank">数据来源</a>
+                <a href="https://github.com" target="_blank">GitHub</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>🏢 大厂日报</h1>
+        <p class="tagline">每日中国互联网大厂资讯 · 小红书风格内容自动生成</p>
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">🎯</span>
+                <span>50+ 大厂追踪</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🔥</span>
+                <span>热搜加权排序</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">✍️</span>
+                <span>多账号风格矩阵</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📋</span>
+                <span>一键复制文案</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="latest-section">
+        <h2 class="section-title">
+            <span>📰</span>
+            <span>最新报告</span>
+        </h2>
+        <div id="latest-report">
+            <div class="loading">
+                <div class="loading-spinner"></div>
+                <p>加载中...</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="reports-section">
+        <h2 class="section-title">
+            <span>📚</span>
+            <span>历史报告</span>
+        </h2>
+        <div id="reports-list">
+            <div class="loading">
+                <div class="loading-spinner"></div>
+                <p>加载中...</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="https://newsbot.justinyan.app" target="_blank">NewsBot</a>
+            <a href="https://aistudio.google.com" target="_blank">Gemini API</a>
+        </div>
+        <p>数据来源: <a href="https://newsbot.justinyan.app" target="_blank">NewsBot AI科技日报</a></p>
+        <p style="margin-top: 10px; font-size: 0.85rem;">
+            主信息源: NewsBot · 热度信号: 微博/X
+        </p>
+    </footer>
+
+    <script>
+        // 加载manifest数据
+        async function loadManifest() {
+            try {
+                const response = await fetch('manifest.json');
+                if (!response.ok) throw new Error('Manifest not found');
+                return await response.json();
+            } catch (error) {
+                console.error('Failed to load manifest:', error);
+                return null;
+            }
+        }
+
+        // 渲染最新报告
+        function renderLatestReport(report) {
+            const container = document.getElementById('latest-report');
+            
+            if (!report) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <p>暂无报告，请先运行生成</p>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">./run.sh run</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const companies = (report.companies || []).slice(0, 5).join('、') || '暂无';
+            
+            container.innerHTML = `
+                <a href="reports/${report.date}.html" class="latest-card">
+                    <div class="latest-date">${report.date}</div>
+                    <div class="latest-title">${report.title || '大厂日报'}</div>
+                    <div class="latest-stats">
+                        <div class="stat">
+                            <span class="stat-icon">📰</span>
+                            <span class="stat-value">${report.event_count || 0}</span>
+                            <span class="stat-label">个事件</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">✍️</span>
+                            <span class="stat-value">${report.post_count || 0}</span>
+                            <span class="stat-label">篇文案</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">🏢</span>
+                            <span class="stat-value">${companies}</span>
+                        </div>
+                    </div>
+                </a>
+            `;
+        }
+
+        // 渲染报告列表
+        function renderReportsList(reports) {
+            const container = document.getElementById('reports-list');
+            
+            if (!reports || reports.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <p>暂无历史报告</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // 跳过第一个（已在最新报告显示）
+            const historyReports = reports.slice(1, 15);
+            
+            if (historyReports.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <p>暂无更多历史报告</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="reports-grid">
+                    ${historyReports.map(report => `
+                        <a href="reports/${report.date}.html" class="report-item">
+                            <span class="report-date">${report.date}</span>
+                            <div class="report-meta">
+                                <span>📰 ${report.event_count || 0} 事件</span>
+                                <span>✍️ ${report.post_count || 0} 文案</span>
+                            </div>
+                        </a>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // 初始化
+        async function init() {
+            const manifest = await loadManifest();
+            
+            if (manifest && manifest.reports && manifest.reports.length > 0) {
+                renderLatestReport(manifest.reports[0]);
+                renderReportsList(manifest.reports);
+            } else {
+                renderLatestReport(null);
+                renderReportsList([]);
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

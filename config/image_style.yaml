@@ -1,0 +1,101 @@
+# 大厂日报 v4 - 封面图风格配置
+# 使用 Imagen 3 生成统一风格的小红书封面图
+
+# ============================================
+# 基础风格配置
+# ============================================
+
+style:
+  # 整体风格描述
+  base: "modern minimalist tech news cover, clean design, professional"
+  
+  # 配色方案
+  # 深色科技风：紫蓝渐变
+  color_scheme: "dark background with gradient purple and blue (#667eea to #764ba2), white and light gray text areas"
+  
+  # 布局风格
+  layout: "asymmetric layout, large bold headline area, subtle tech patterns"
+  
+  # 质量要求
+  quality: "high quality, 4K resolution, sharp details, modern typography"
+  
+  # 避免的元素（负面提示）
+  negative_prompts:
+    - "cluttered"
+    - "cheap looking"
+    - "stock photo style"
+    - "watermarks"
+    - "text"
+    - "words"
+    - "letters"
+    - "faces"
+    - "people"
+
+# ============================================
+# 公司特定视觉元素
+# 根据公司名自动选择对应的视觉风格
+# ============================================
+
+company_visuals:
+  字节跳动: "abstract flowing data streams, dynamic motion blur, energetic"
+  腾讯: "connected network nodes, social media icons silhouette, green accents"
+  阿里巴巴: "e-commerce elements, orange accents, cloud computing imagery"
+  美团: "food delivery motifs, yellow accents, urban lifestyle"
+  拼多多: "agricultural and retail mix, red accents, community feel"
+  京东: "logistics and delivery, red accents, robotic elements"
+  百度: "AI and search visualization, blue accents, neural network patterns"
+  小米: "smart devices silhouette, orange accents, minimalist tech"
+  华为: "5G waves, red accents, telecommunications imagery"
+  快手: "video play buttons, orange accents, creator economy"
+  哔哩哔哩: "anime-inspired, pink and blue accents, youth culture"
+  小红书: "lifestyle aesthetic, red accents, social commerce"
+  滴滴: "urban mobility, orange accents, city map patterns"
+  网易: "gaming and music, red accents, creative media"
+  智谱AI: "large language model visualization, futuristic AI brain"
+  月之暗面: "moon phases, dark mysterious vibe, AI assistant theme"
+  DeepSeek: "deep ocean exploration metaphor, AI discovery theme"
+
+# ============================================
+# 话题特定视觉元素
+# 根据新闻话题自动选择对应的视觉风格
+# ============================================
+
+topic_visuals:
+  裁员: "abstract falling figures, muted colors, corporate building silhouette"
+  融资: "upward arrows, golden accents, growth charts"
+  IPO: "stock market visualization, celebration confetti, milestone marker"
+  AI: "neural network, glowing nodes, futuristic hologram effect"
+  大模型: "large language model visualization, data flow, brain-computer interface"
+  招聘: "handshake silhouette, opportunity doors, bright hopeful tones"
+  财报: "financial charts, growth indicators, quarterly report aesthetic"
+  收购: "merger visualization, two entities becoming one, deal handshake"
+  产品: "product launch stage, spotlight effect, unveiling moment"
+  芯片: "semiconductor chip close-up, circuit patterns, tech manufacturing"
+  游戏: "gaming controller silhouette, neon lights, entertainment vibe"
+  电商: "shopping cart, package delivery, online marketplace"
+  直播: "live streaming interface, camera icon, broadcast waves"
+  自动驾驶: "autonomous vehicle sensors, road mapping, futuristic car"
+
+# ============================================
+# 图片生成设置
+# ============================================
+
+generation:
+  # 模型选择
+  # Gemini 3 Pro Image Preview (Nano Banana Pro)
+  model: "gemini-3-pro-image-preview"
+  
+  # 图片比例（小红书推荐1:1或3:4）
+  aspect_ratio: "1:1"
+  
+  # 安全过滤级别
+  safety_filter: "block_only_high"
+  
+  # 是否允许生成人物（建议关闭避免版权问题）
+  allow_person: false
+  
+  # 每个事件生成几张图（1张足够）
+  images_per_event: 1
+  
+  # 请求间隔（秒，避免限流）
+  request_delay: 2
